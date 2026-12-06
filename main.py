@@ -7,7 +7,7 @@ def main():
     source = os.path.join(here, "line.txt")
     with open(source, "r", encoding="utf-8") as handle:
         text = handle.read().strip()
-    if not text or "\n" in text or "\r" in text:
+    if not text or "\n" in text or "\r" in text or any(ord(c) < 32 for c in text):
         sys.exit("entry must be a single non-empty line")
     if len(text) > 280:
         sys.exit("entry exceeds 280 characters")
